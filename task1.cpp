@@ -1,40 +1,61 @@
-#include<iostream>
-#include<cmath>
+
+#include <iostream>
+#include <string>
 using namespace std;
+
 int main()
 {
-    // define variables
     string operation;
     double number1, number2;
 
-    // get user input
+    // Get first number
     cout << "Enter First Number: ";
-    cin >> number1;
-    
-    cout << "enter operation (+, -, *, /): ";
+    if (!(cin >> number1))
+    {
+        cout << "Error: Please enter a valid number!";
+        return 1;
+    }
+
+    // Get operation
+    cout << "Enter operation (+, -, *, /): ";
     cin >> operation;
 
-    cout << "enter second number: ";
-    cin >> number2;
+    // Get second number
+    cout << "Enter second number: ";
+    if (!(cin >> number2))
+    {
+        cout << "Error: Please enter a valid number!";
+        return 1;
+    }
 
-    // if else statement checking entered operation
+    // Perform calculation
+    if (operation == "+")
+    {
+        cout << "Result: " << number1 + number2;
+    }
+    else if (operation == "-")
+    {
+        cout << "Result: " << number1 - number2;
+    }
+    else if (operation == "*")
+    {
+        cout << "Result: " << number1 * number2;
+    }
+    else if (operation == "/")
+    {
+        if (number2 != 0)
+        {
+            cout << "Result: " << number1 / number2;
+        }
+        else
+        {
+            cout << "Error: Cannot divide by zero!";
+        }
+    }
+    else
+    {
+        cout << "Error: Not a recognized operation!";
+    }
 
-    if(operation == "+"){
-        cout<<number1 + number2;
-    }
-    else if(operation == "-"){
-        cout<<number1-number2;
-    }
-    else if(operation =="*"){
-        cout<<number1*number2;
-    }
-    else if(operation =="/"){
-        cout<<number1/number2;
-    }
-    else{
-        cout<<"Not a recognized opeartion!";
-    }
     return 0;
-
-
 }
